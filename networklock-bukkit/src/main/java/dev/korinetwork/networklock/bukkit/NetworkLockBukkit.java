@@ -151,14 +151,14 @@ public final class NetworkLockBukkit extends JavaPlugin {
         }
     }
 
-    private static Commands.Sender sender(CommandSender s) {
+    private Commands.Sender sender(CommandSender s) {
         return new Commands.Sender() {
             public boolean hasPermission(String node) {
                 return s.hasPermission(node);
             }
 
             public String text(String key) {
-                return Commands.builtIn(key);
+                return core.text(key);
             }
 
             @SuppressWarnings("deprecation") // the String overload works on Spigot too
@@ -168,7 +168,7 @@ public final class NetworkLockBukkit extends JavaPlugin {
 
             @SuppressWarnings("deprecation")
             public void lines(List<String> lines) {
-                String prefix = MiniText.anyToLegacy(Commands.builtIn("prefix"));
+                String prefix = MiniText.anyToLegacy(core.text("prefix"));
                 for (String l : lines) s.sendMessage(prefix + l);
             }
         };

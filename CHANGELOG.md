@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- Game servers can translate `/networklock about` and the other command texts under `messages:` in their `config.yml` (same keys as the proxy's `messages.yml`).
+- The "on" / "off" in `/networklock about` can be translated too (`notify-on`, `notify-off`).
+
 ## 1.0.1
 
 Everything from 1.0.1-dev below, plus:

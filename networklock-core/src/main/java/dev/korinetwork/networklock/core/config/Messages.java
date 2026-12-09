@@ -32,6 +32,8 @@ public final class Messages {
         d.put("status-latest", "&aLATEST");
         d.put("status-outdated", "&cOUTDATED &7(newest: &f%latest%&7)");
         d.put("status-unknown", "&7not checked");
+        d.put("notify-on", "on");
+        d.put("notify-off", "off");
         d.put("update-available", "&eA new NetworkLock version is available!\n&7Current: &c%current% &7New: &a%latest%\n"
                 + "&7Download: &b%link%");
         DEFAULTS = Collections.unmodifiableMap(d);

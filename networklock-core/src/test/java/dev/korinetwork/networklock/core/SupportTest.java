@@ -298,6 +298,12 @@ class SupportTest {
         assertTrue(core.start());
         assertEquals("&cLine one\n&7Line two", core.kickText(Outcome.MISSING));
         assertEquals(Outcome.RejectCode.EXPIRED.backendMessage(), core.kickText(Outcome.EXPIRED), "unset keys keep the built-in text");
+        assertEquals(Commands.builtIn("about"), core.text("about"), "unset command texts keep the built-in English");
+        Files.writeString(dir.resolve("config.yml"), Files.readString(dir.resolve("config.yml"))
+                + "  about: \"&bVerzija %version%: %status% (%notify%)\"\n  status-unknown: \"ni preverjeno\"\n  notify-on: \"vklopljeno\"\n");
+        assertTrue(core.reload().isEmpty(), "translated config reloads");
+        assertEquals("ni preverjeno", core.text("status-unknown"));
+        assertEquals("off", core.text("notify-off"));
         Files.writeString(dir.resolve("messages.yml"), "messages:\n  about:\n    - \"a\"\n    - \"b\"\n");
         assertEquals("a\nb", dev.korinetwork.networklock.core.config.Messages.load(dir.resolve("messages.yml")).get("about"));
     }

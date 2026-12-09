@@ -12,7 +12,7 @@ Without protection, anyone who finds a game server's address can skip the proxy 
 - **Several proxies.** Each proxy gets its own key, and a leaked key can be removed on its own.
 - **Login limit per IP** on the proxy.
 - **Doctor command.** `/networklock doctor` finds setup mistakes, and the console says why a login was refused.
-- **Update checker** and custom kick messages, with renameable commands.
+- **Update checker**, custom and translatable messages, and renameable commands.
 
 ## Supported platforms
 

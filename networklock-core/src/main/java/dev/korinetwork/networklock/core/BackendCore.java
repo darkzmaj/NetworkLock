@@ -225,6 +225,13 @@ public final class BackendCore {
         return custom != null ? custom : outcome.code().backendMessage();
     }
 
+    /** A command text: the server's own messages.* entry, or the built-in English one. */
+    public String text(String key) {
+        Active a = active;
+        String custom = a == null ? null : a.settings().kickMessages().get(key);
+        return custom != null ? custom : Commands.builtIn(key);
+    }
+
     /** Whether update checks are on; off while no config is loaded. */
     public boolean updatesEnabled() {
         Active a = active;

@@ -231,9 +231,11 @@ public final class Settings {
         }
     }
 
-    /** Keys of the optional backend kick texts; the same names the proxy's messages.yml uses. */
+    /** Keys of the optional backend texts (kicks and command output); the same names the proxy's messages.yml uses. */
     public static final List<String> KICK_MESSAGE_KEYS = Collections.unmodifiableList(
-            Arrays.asList("authentication-failed", "authentication-timeout", "security-error"));
+            Arrays.asList("authentication-failed", "authentication-timeout", "security-error",
+                    "prefix", "no-permission", "reloaded", "reload-failed", "invalid-command",
+                    "about", "status-latest", "status-outdated", "status-unknown", "notify-on", "notify-off"));
 
     public static final class Backend {
         private final String serverId;

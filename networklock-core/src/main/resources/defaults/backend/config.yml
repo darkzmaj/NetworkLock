@@ -16,6 +16,9 @@ authentication:
 #   authentication-failed: "&cPlease join through the network."
 #   authentication-timeout: "&cYour connection timed out. Please reconnect."
 #   security-error: "&cThis server is not accepting players right now."
+#   The command texts can be translated here too, with the same keys as the proxy's messages.yml:
+#   prefix, no-permission, reloaded, reload-failed, invalid-command,
+#   about, status-latest, status-outdated, status-unknown, notify-on, notify-off
 
 commands:
   name: "networklock"      # restart the server after changing these

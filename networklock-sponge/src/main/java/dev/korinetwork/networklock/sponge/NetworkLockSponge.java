@@ -279,7 +279,7 @@ public final class NetworkLockSponge {
                 }
 
                 public String text(String key) {
-                    return Commands.builtIn(key);
+                    return core.text(key);
                 }
 
                 public void send(String formatted) {
@@ -288,7 +288,7 @@ public final class NetworkLockSponge {
 
                 public void lines(List<String> lines) {
                     for (String l : lines) {
-                        cause.audience().sendMessage(LEGACY.deserialize(MiniText.anyToLegacy(Commands.builtIn("prefix")) + l));
+                        cause.audience().sendMessage(LEGACY.deserialize(MiniText.anyToLegacy(core.text("prefix")) + l));
                     }
                 }
             };

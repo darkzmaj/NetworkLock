@@ -52,6 +52,7 @@ Extra settings, not in the default file:
 | `messages.authentication-failed` | not set | Optional text refused players see, instead of the default. See below. |
 | `messages.authentication-timeout` | not set | Same, for an expired signature. |
 | `messages.security-error` | not set | Same, when this server is locked down. |
+| `messages.about`, `messages.prefix`, ... | not set | Translated command texts for this server. Same keys as the proxy's messages.yml, see below. |
 | `commands.name` / `commands.aliases` | `networklock` / `["nlock"]` | Command name and aliases. Restart to apply. |
 | `updates.check` | `true` | Look for new versions on GitHub. |
 | `metrics.enabled` | `true` | Count this server in the public "servers protected" number. |
@@ -79,7 +80,7 @@ Messages use `&` colour codes:
 
 MiniMessage tags like `<aqua>` also work, and you can mix them with `&` codes.
 
-The available messages are `prefix`, `no-permission`, `reloaded`, `reload-failed`, `invalid-command`, `authentication-failed`, `authentication-timeout`, `connection-limited`, `temporarily-blocked`, `security-error`, `about`, `status-latest`, `status-outdated`, `status-unknown` and `update-available`. If one is missing from the file, the built-in text is used.
+The available messages are `prefix`, `no-permission`, `reloaded`, `reload-failed`, `invalid-command`, `authentication-failed`, `authentication-timeout`, `connection-limited`, `temporarily-blocked`, `security-error`, `about`, `status-latest`, `status-outdated`, `status-unknown`, `notify-on`, `notify-off` and `update-available`. If one is missing from the file, the built-in text is used.
 
 Any message can be a list of lines instead of one line:
 
@@ -90,7 +91,7 @@ messages:
     - "&7Version: %status%"
 ```
 
-Placeholders: `about` has `%version%`, `%status%`, `%notify%` and `%servers%`; `status-outdated` has `%latest%`; `update-available` has `%current%`, `%latest%` and `%link%`. Links become clickable.
+Placeholders: `about` has `%version%`, `%status%`, `%notify%` (filled with `notify-on` or `notify-off`) and `%servers%`; `status-outdated` has `%latest%`; `update-available` has `%current%`, `%latest%` and `%link%`. Links become clickable.
 
 When a game server refuses a player, it sends a short default text with a code, and the proxy swaps it for your message:
 
@@ -112,6 +113,20 @@ messages:
 ```
 
 When a game server has its own text, the proxy shows that text instead of its `messages.yml` one.
+
+Game servers have no messages.yml, so their command output (`/networklock about` and the others) is translated the same way, under `messages:` in their `config.yml`, with these keys: `prefix`, `no-permission`, `reloaded`, `reload-failed`, `invalid-command`, `about`, `status-latest`, `status-outdated`, `status-unknown`, `notify-on` and `notify-off`:
+
+```yaml
+messages:
+  about:
+    - "&b&lNetworkLock &7v%version%"
+    - "&7Verzija: %status%"
+    - "&7Strežniki: &f%servers%"
+  status-latest: "&aNAJNOVEJŠA"
+  status-unknown: "&7ni preverjeno"
+```
+
+`/networklock reload` applies them.
 
 ## Finding out why a player was refused
 

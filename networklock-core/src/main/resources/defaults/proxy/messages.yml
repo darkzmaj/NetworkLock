@@ -25,6 +25,8 @@ messages:
   status-latest: "&aLATEST"
   status-outdated: "&cOUTDATED &7(newest: &f%latest%&7)"
   status-unknown: "&7not checked"
+  notify-on: "on"
+  notify-off: "off"
 
   # Sent to staff on join when a newer version exists. Placeholders: %current% %latest% %link%
   update-available:

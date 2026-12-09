@@ -137,7 +137,7 @@ public final class Commands {
         return s.text("about").replace("%status%", status)
                 .replace("%version%", u.current())
                 .replace("%latest%", u.latest())
-                .replace("%notify%", t.notifyEnabled() ? "on" : "off")
+                .replace("%notify%", s.text(t.notifyEnabled() ? "notify-on" : "notify-off"))
                 .replace("%servers%", String.valueOf(t.servers()));
     }
 
@@ -184,6 +184,8 @@ public final class Commands {
             case "status-latest": return "&aLATEST";
             case "status-outdated": return "&cOUTDATED &7(newest: &f%latest%&7)";
             case "status-unknown": return "&7not checked";
+            case "notify-on": return "on";
+            case "notify-off": return "off";
             default: return key;
         }
     }
