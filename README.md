@@ -1,4 +1,4 @@
-<p align="center"><img src=".github/description/banner.png" alt="NetworkLock: Makes sure players can only join your game servers through your proxy. One jar for the proxy and every server."></p>
+<p align="center"><img src=".github/description/banner-v2.png" alt="NetworkLock: Makes sure players can only join your game servers through your proxy. One jar for the proxy and every server."></p>
 
 <p align="center">
   <a href="https://modrinth.com/plugin/networklock"><img src="https://img.shields.io/modrinth/dt/networklock?logo=modrinth&label=Modrinth&color=00AF5C" alt=""></a>
@@ -12,7 +12,7 @@
 
 Without protection, anyone who finds a game server's address can skip the proxy and join as any player. NetworkLock signs every login on the proxy with a one-time pass, and the game server refuses any login without a valid one. The same jar goes on Velocity or BungeeCord and on every Paper, Spigot, Folia or Sponge server.
 
-![Features](.github/description/h-features.png)
+![Features](.github/description/h-features-v2.png)
 
 - 🛡️ **Blocks proxy bypass.** Direct connections that skip the proxy are refused.
 - 👤 **Blocks fake players.** Logins using another player's name or UUID without a valid pass are refused.
@@ -24,7 +24,7 @@ Without protection, anyone who finds a game server's address can skip the proxy 
 
 ![How it works](.github/description/how.png)
 
-![Supported platforms](.github/description/h-platforms.png)
+![Supported platforms](.github/description/h-platforms-v2.png)
 
 | Platform | Versions |
 | --- | --- |
@@ -38,7 +38,7 @@ Without protection, anyone who finds a game server's address can skip the proxy 
 
 **Not supported:** CraftBukkit. It has no proxy forwarding, so NetworkLock lets nobody in there and says why.
 
-![Installation](.github/description/h-install.png)
+![Installation](.github/description/h-install-v2.png)
 
 1. Download `NetworkLock.jar` from one of the links below.
 2. Put the same jar in the `plugins` folder of your proxy and every game server, and start them once.
@@ -46,7 +46,7 @@ Without protection, anyone who finds a game server's address can skip the proxy 
 
 ➡️ Full setup: **[Install guide](https://darkzmaj.com/docs/networklock/install/)**
 
-![Commands](.github/description/h-commands.png)
+![Commands](.github/description/h-commands-v2.png)
 
 | Command | What it does |
 | --- | --- |
@@ -59,11 +59,11 @@ Without protection, anyone who finds a game server's address can skip the proxy 
 
 🔒 `networklock.admin` gives every subcommand, `networklock.command.<name>` gives one. All commands and permissions: [Commands](https://darkzmaj.com/docs/networklock/commands/).
 
-![Privacy](.github/description/h-privacy.png)
+![Privacy](.github/description/h-privacy-v2.png)
 
 Once a day NetworkLock sends an anonymous usage count: an anonymous ID, the plugin version, the platform and whether it is a proxy or a game server. No IP addresses, server names or player data. It also checks GitHub for new versions. Turn them off with `metrics.enabled: false` and `updates.check: false`. Details: [Privacy Policy](https://darkzmaj.com/privacy/).
 
-![Links](.github/description/h-links.png)
+![Links](.github/description/h-links-v2.png)
 
 | | |
 | --- | --- |
@@ -73,7 +73,7 @@ Once a day NetworkLock sends an anonymous usage count: an anonymous ID, the plug
 | 🐛 **Issues** | [github.com/darkzmaj/NetworkLock/issues](https://github.com/darkzmaj/NetworkLock/issues) |
 | 💻 **Source code** | [github.com/darkzmaj/NetworkLock](https://github.com/darkzmaj/NetworkLock) |
 
-[![Need help, found a bug or have an idea? Join our Discord: darkzmaj.com/discord](.github/description/discord.png)](https://darkzmaj.com/discord)
+[![Need help, found a bug or have an idea? Join our Discord: darkzmaj.com/discord](.github/description/discord-v2.png)](https://darkzmaj.com/discord)
 
 <p align="center">Free and open source under the MIT licence. Made by DarkZmaj.</p>
 
