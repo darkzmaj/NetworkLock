@@ -31,27 +31,37 @@ public final class ConfigTree {
     }
 
     public static ConfigTree load(Path path) throws ConfigException {
+        try (Reader r = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
+            return read(r, path.getFileName().toString());
+        } catch (IOException e) {
+            throw new ConfigException(Collections.singletonList(path.getFileName() + ": cannot read file (" + e.getClass().getSimpleName() + ")"));
+        }
+    }
+
+    static ConfigTree parse(String text, String name) throws ConfigException {
+        return read(new java.io.StringReader(text), name);
+    }
+
+    private static ConfigTree read(Reader r, String name) throws ConfigException {
         LoaderOptions options = new LoaderOptions();
         options.setAllowDuplicateKeys(false);
         options.setMaxAliasesForCollections(10);
         options.setCodePointLimit(1024 * 1024);
         Object doc;
-        try (Reader r = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
+        try {
             doc = new Yaml(new SafeConstructor(options)).load(r);
-        } catch (IOException e) {
-            throw new ConfigException(Collections.singletonList(path.getFileName() + ": cannot read file (" + e.getClass().getSimpleName() + ")"));
         } catch (RuntimeException e) {
             // SnakeYAML messages quote surrounding text, which could include a secret; report position only.
             String where = e instanceof org.yaml.snakeyaml.error.MarkedYAMLException
                     && ((org.yaml.snakeyaml.error.MarkedYAMLException) e).getProblemMark() != null
                     ? " at line " + (((org.yaml.snakeyaml.error.MarkedYAMLException) e).getProblemMark().getLine() + 1) : "";
-            throw new ConfigException(Collections.singletonList(path.getFileName() + ": invalid YAML" + where));
+            throw new ConfigException(Collections.singletonList(name + ": invalid YAML" + where));
         }
         if (doc == null) doc = Collections.emptyMap();
         if (!(doc instanceof Map<?, ?>)) {
-            throw new ConfigException(Collections.singletonList(path.getFileName() + ": top level must be a mapping"));
+            throw new ConfigException(Collections.singletonList(name + ": top level must be a mapping"));
         }
-        return new ConfigTree((Map<?, ?>) doc, path.getFileName().toString(), new ArrayList<>());
+        return new ConfigTree((Map<?, ?>) doc, name, new ArrayList<>());
     }
 
     ConfigTree child(Map<?, ?> map, String prefix) {

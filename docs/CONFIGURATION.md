@@ -80,7 +80,7 @@ Messages use `&` colour codes:
 
 MiniMessage tags like `<aqua>` also work, and you can mix them with `&` codes.
 
-The available messages are `prefix`, `no-permission`, `reloaded`, `reload-failed`, `invalid-command`, `authentication-failed`, `authentication-timeout`, `connection-limited`, `temporarily-blocked`, `security-error`, `about`, `status-latest`, `status-outdated`, `status-unknown`, `notify-on`, `notify-off` and `update-available`. If one is missing from the file, the built-in text is used.
+The available messages are `prefix`, `no-permission`, `reloaded`, `reload-failed`, `invalid-command`, `authentication-failed`, `authentication-timeout`, `connection-limited`, `temporarily-blocked`, `security-error`, `about`, `status-latest`, `status-outdated`, `status-unknown`, `notify-on`, `notify-off` and `update-available`. If one is missing from the file, the built-in text is used. When an update brings new messages, the proxy adds them to your `messages.yml` at startup, with their default text; lines you already have are never changed.
 
 Any message can be a list of lines instead of one line:
 

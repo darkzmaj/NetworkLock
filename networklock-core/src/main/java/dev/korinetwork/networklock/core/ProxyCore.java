@@ -71,7 +71,8 @@ public final class ProxyCore {
     public boolean start() {
         try {
             Path config = ConfigFiles.ensure(dataDir, "proxy", ConfigFiles.CONFIG);
-            ConfigFiles.ensure(dataDir, "proxy", ConfigFiles.MESSAGES);
+            List<String> added = ConfigFiles.addMissingMessages(ConfigFiles.ensure(dataDir, "proxy", ConfigFiles.MESSAGES));
+            if (!added.isEmpty()) log.info("Added new messages to messages.yml: " + String.join(", ", added));
             if (ConfigFiles.generateProxyKeyIfUnset(config)) {
                 log.warn("Generated a new proxy key in config.yml. Add this proxy's id and key to every backend's"
                         + " authentication.trusted-proxies list, then run /networklock reload there.");

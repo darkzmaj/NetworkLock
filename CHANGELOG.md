@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3
+
+- The proxy adds messages from newer versions to an existing `messages.yml` at startup, with their default text and comments. Your own lines are never changed, and nothing is written if the file has an error.
+
 ## 1.0.2
 
 - Game servers can translate `/networklock about` and the other command texts under `messages:` in their `config.yml` (same keys as the proxy's `messages.yml`).
