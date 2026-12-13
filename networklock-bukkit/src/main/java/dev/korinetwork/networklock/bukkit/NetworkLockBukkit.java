@@ -87,23 +87,25 @@ public final class NetworkLockBukkit extends JavaPlugin {
     private List<String> doctor() {
         List<String> out = new ArrayList<>(core.doctorLines());
         File spigotYml = new File("spigot.yml");
-        boolean bungee = spigotYml.isFile()
-                && YamlConfiguration.loadConfiguration(spigotYml).getBoolean("settings.bungeecord", false);
         File paperGlobal = new File("config", "paper-global.yml"); // Paper 1.19+
+        boolean bungee = (spigotYml.isFile()
+                && YamlConfiguration.loadConfiguration(spigotYml).getBoolean("settings.bungeecord", false))
+                || (paperGlobal.isFile() // Paper 26.4+ dropped spigot.yml
+                && YamlConfiguration.loadConfiguration(paperGlobal).getBoolean("proxies.bungee-cord.enabled", false));
         File paperYml = new File("paper.yml");                     // Paper 1.13 to 1.18
         boolean velocity = (paperGlobal.isFile()
                 && YamlConfiguration.loadConfiguration(paperGlobal).getBoolean("proxies.velocity.enabled", false))
                 || (paperYml.isFile()
                 && YamlConfiguration.loadConfiguration(paperYml).getBoolean("settings.velocity-support.enabled", false));
-        if (!PaperSupport.hasSpigot()) {
+        if (!PaperSupport.hasSpigot() && PaperSupport.missingApi() != null) { // Paper 26.4+ has no Spigot classes
             out.add("FAIL this is CraftBukkit, which has no proxy forwarding at all; every login is denied."
                     + " Use Spigot, Paper or a Paper fork behind a proxy");
         } else if (!bungee && !velocity) {
-            out.add("FAIL no proxy forwarding enabled (spigot.yml settings.bungeecord, or Velocity forwarding in"
-                    + " paper-global.yml / paper.yml); players cannot be verified and every login is denied");
+            out.add("FAIL no proxy forwarding enabled (spigot.yml settings.bungeecord, paper-global.yml proxies.bungee-cord, or"
+                    + " Velocity forwarding in paper-global.yml / paper.yml); players cannot be verified and every login is denied");
         } else if (bungee && velocity) {
             // observed on Paper 1.21.11: the BungeeCord handshake check runs first and refuses Velocity connections
-            out.add("FAIL both spigot.yml settings.bungeecord and Velocity forwarding are enabled; enable only the one your proxy uses");
+            out.add("FAIL both BungeeCord and Velocity forwarding are enabled; enable only the one your proxy uses");
         } else {
             out.add("OK   proxy forwarding: " + (velocity ? "Velocity modern" : "BungeeCord legacy"));
         }

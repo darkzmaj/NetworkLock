@@ -38,6 +38,9 @@ SpongeVanilla 1.21.11|$JARS/spongevanilla-1.21.11-18.0.0-RC2761-universal.jar|$J
 Paper 26.3|$JARS/paper-26.3-236.jar|$J25
 Leaf 26.3|$JARS/leaf-26.3-22.jar|$J25
 SpongeVanilla 26.3|$JARS/spongevanilla-26.3-21.0.0-RC2764-universal.jar|$J25
+Paper 26.4|$JARS/paper-26.4-65.jar|$J25
+Spigot 26.4|$BT/spigot-26.4.jar|$J25
+SpongeVanilla 26.4|$JARS/spongevanilla-26.4-22.0.0-RC2959-universal.jar|$J25
 "
 
 mkdir -p it/work/matrix

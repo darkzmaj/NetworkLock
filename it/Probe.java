@@ -139,7 +139,7 @@ public final class Probe {
                     buf.writeLong(loginUuid.getLeastSignificantBits());
                 }
             }), -1);
-            int threshold = -1;
+            int threshold = -1, pending = -1; // 26.4+ (778) switches compression on only after Login Success
             boolean configuring = false;
             // Packet ids in the configuration phase change between versions; a rejection arrives within
             // a second or two, so surviving this long without a disconnect counts as accepted.
@@ -160,7 +160,7 @@ public final class Probe {
                     switch (id) {
                         case 0x00 -> { return "REJECTED " + readString(pin); }
                         case 0x01 -> { return "ONLINE-MODE (encryption requested)"; }
-                        case 0x03 -> threshold = readVarInt(pin);
+                        case 0x03 -> { if (protocol >= 778) pending = readVarInt(pin); else threshold = readVarInt(pin); }
                         case 0x02 -> {
                             // before 1.20.2 there is no configuration phase: Login Success means the server let us in
                             if (protocol < 764) return joined(s, "ACCEPTED (login success)");
@@ -169,6 +169,7 @@ public final class Probe {
                             s.setSoTimeout(6_500);
                             final int t = threshold;
                             send(out, packet(0x03, buf -> {}), t); // login acknowledged
+                            if (pending >= 0) threshold = pending;
                         }
                         case 0x04 -> { // login plugin request (Sponge sends these): answer "not understood", like vanilla
                             int messageId = readVarInt(pin);

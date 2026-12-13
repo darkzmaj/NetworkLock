@@ -2,7 +2,7 @@
 
 One file, `NetworkLock.jar`, was tested on every server below. Nothing was rebuilt per version: a second jar was never needed. Final run 2026-11-09 on the release jar (SHA-256 `dac1de11…`), Windows 11 (i7-14700KF) with Corretto 8, Temurin 17, Microsoft OpenJDK 21 and Temurin 25. Server jars came from the official download sites and were checksum-checked where a checksum is published (Paper, Folia, Velocity and Waterfall SHA-256; Purpur MD5; Gale GitHub release digest). Spigot and CraftBukkit were built with BuildTools.
 
-## How one jar runs on 1.8 through 26.3
+## How one jar runs on 1.8 through 26.4
 
 | Part | Compiled for | Why |
 |---|---|---|
@@ -51,6 +51,10 @@ Checks per server: forged UUID without signature, junk signature, signature for 
 | Paper 236 | 26.3 (777) | 25 | Paper API | ✅ 10/10 |
 | Leaf 22 | 26.3 (777) | 25 | Paper API | ✅ 10/10 |
 | SpongeVanilla RC2764 | 26.3 (777) | 25 | Sponge auth event | ✅ 10/10 (read-only profile: signature removed by swapping in a clean copy) |
+| Paper 277 | 26.3 (777) | 25 | Paper API | ✅ 10/10 (1.0.3) |
+| Paper 65 | 26.4 (778) | 25 | Paper API | ✅ 10/10 (1.0.3) |
+| SpongeVanilla RC2959 | 26.4 (778) | 25 | Sponge auth event | ✅ 10/10 (1.0.3) |
+| Spigot (BuildTools 4674) | 26.4 (778) | 25 | PlayerLoginEvent | ✅ 10/10 (1.0.3) |
 
 23 servers, 23 passed. On every one of them a really joined player's live profile was checked and carried no signature, including the read-only profiles of Sponge and Spigot 1.21.9+.
 
@@ -71,10 +75,10 @@ The 15 checks: five direct attacks, a valid signature accepted once and its repl
 
 | Platform | Supported | Lowest and highest tested |
 |---|---|---|
-| Paper and forks (Purpur, Pufferfish, Leaf, Gale, PandaSpigot, ...) | 1.8.8 to 26.3 | 1.8.8, 26.3 |
+| Paper and forks (Purpur, Pufferfish, Leaf, Gale, PandaSpigot, ...) | 1.8.8 to 26.4 | 1.8.8, 26.4 |
 | Folia and forks (Kaiiju, ...) | 1.20.1 to 26.3 | 1.20.1, 1.21.11 |
-| Spigot | 1.8.8 to 26.3 | 1.8.8, 1.21.11 |
-| Sponge | 1.21.10 to 26.3 (API 17+) | 1.21.11, 26.3 |
+| Spigot | 1.8.8 to 26.4 | 1.8.8, 1.21.11, 26.4 |
+| Sponge | 1.21.10 to 26.4 (API 17+) | 1.21.11, 26.4 |
 | Velocity | 3.5+, including 4.x | 3.5.1, 4.3.1 |
 | BungeeCord, Waterfall | 1.21 | 1.21 |
 
@@ -91,6 +95,6 @@ Players can join with any client version the proxy accepts (ViaVersion etc. are 
 ## Notes for server owners
 
 - Turn on only one forwarding mode on Paper. With both BungeeCord mode and Velocity forwarding on, Paper refuses Velocity players; `/networklock doctor` reports it.
-- Spigot and 1.8 servers: turn on `settings.bungeecord: true` in `spigot.yml`.
+- Spigot and 1.8 servers: turn on `settings.bungeecord: true` in `spigot.yml`. Paper 26.4 and newer have no `spigot.yml`: use `proxies.bungee-cord.enabled: true` in `config/paper-global.yml`.
 - Sponge: jar in `mods/`, config in `config/networklock/config.yml`, forwarding on in `config/sponge/sponge.conf`.
 - Leaf asks for a restart on its very first start (its own loader); that is not NetworkLock.

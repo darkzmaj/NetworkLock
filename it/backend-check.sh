@@ -35,6 +35,7 @@ if [ "$SPONGE" = 1 ]; then
     printf 'modules {\n    ip-forwarding=true\n}\nip-forwarding {\n    mode=LEGACY\n}\n' > "$S/config/sponge/sponge.conf"
 else
     printf 'settings:\n  bungeecord: true\n' > "$S/spigot.yml"
+    mkdir -p "$S/config" && printf 'proxies:\n  bungee-cord:\n    enabled: true\n' > "$S/config/paper-global.yml" # Paper 26.4+
 fi
 printf 'network:\n  server-id: "lobby"\nauthentication:\n  trusted-proxies:\n    - id: "proxy-1"\n      keys: ["%s"]\nlogging:\n  debug: true\n' "$KEY" > "$DATA/config.yml"
 

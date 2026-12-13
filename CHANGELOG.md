@@ -2,6 +2,8 @@
 
 ## 1.0.3
 
+- Supports Minecraft 26.4. Tested on Paper, Spigot and SpongeVanilla 26.4. Folia has no 26.4 build yet and stays at 26.3.
+- `/networklock doctor` understands Paper 26.4, which has no `spigot.yml` any more: BungeeCord forwarding is now read from `proxies.bungee-cord.enabled` in `config/paper-global.yml`, and the server is no longer reported as CraftBukkit.
 - The proxy adds messages from newer versions to an existing `messages.yml` at startup, with their default text and comments. Your own lines are never changed, and nothing is written if the file has an error.
 
 ## 1.0.2

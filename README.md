@@ -28,10 +28,10 @@ Without protection, anyone who finds a game server's address can skip the proxy 
 
 | Platform | Versions |
 | --- | --- |
-| **Paper and forks** | Minecraft 1.8.8 to 26.3 |
-| **Spigot** | Minecraft 1.8.8 to 26.3, without ProtocolLib |
+| **Paper and forks** | Minecraft 1.8.8 to 26.4 |
+| **Spigot** | Minecraft 1.8.8 to 26.4, without ProtocolLib |
 | **Folia and forks** | Minecraft 1.20.1 to 26.3 |
-| **Sponge** | Minecraft 1.21.10 to 26.3 |
+| **Sponge** | Minecraft 1.21.10 to 26.4 |
 | **Velocity** | 3.5 and newer, including 4.x |
 | **BungeeCord and Waterfall** | 1.21 |
 | **Java** | Java 8 and newer on game servers; proxies need what their proxy software needs |
